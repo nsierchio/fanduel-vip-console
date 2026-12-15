@@ -1940,7 +1940,7 @@
             <p style="font-size:var(--text-ui);color:#706e6b;margin:0;line-height:1.4;">&#8722;$142,800 single-day loss &middot; SBK &middot; 10.12.2026. Empathy outreach recommended &#8212; no promotional messaging, no bonus offers at this time.</p>
             <p style="font-size:var(--text-sm);color:#706e6b;margin:0;">Marcus Holloway &middot; Tier 1 &middot; SBK &middot; <span style="color:#ba0517;font-weight:600;">&#8722;$142,800 today</span> &middot; <span style="color:#ba0517;font-weight:600;">Severity: HIGH</span></p>
             <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.4rem;">
-              <button class="btn btn-brand btn-sm" onclick="viewWagerInAgent('Marcus Holloway', null, 0)">View Wagers</button>
+              <button class="btn btn-brand btn-sm" onclick="viewBetExplain('Marcus Holloway', 'paLoss-1')">View Wager</button>
               <button class="btn btn-neutral btn-sm" onclick="showToast('Marcus Holloway deferred &#8212; returning to queue in 24h')">Defer</button>
               <button class="btn btn-neutral btn-sm" onclick="showToast('Dismissed &#8212; removed from queue')">Dismiss</button>
             </div>
@@ -3512,62 +3512,373 @@ const LOSS_INSIGHTS = [
   {name:'Marcus Holloway', product:'SBK', severity:'HIGH', sevOrder:0,
    type:'Major Loss', typeOrder:0,
    context:'Lost $142,800 on a single NFL parlay on 10.19.2026, representing 8.3× his 30-day average daily handle of $17,200.',
-   amount:-142800, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-1', borderColor:'#dc2626', bg:'#fff8f8'},
+   amount:-142800, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-1', borderColor:'#dc2626', bg:'#fff8f8',
+   betId:'ref:us-ny:01m9oh5fzk3xq7wbc4npe5dfj'},
   {name:'Devon Whitfield', product:'SBK', severity:'HIGH', sevOrder:0,
    type:'Daily P&amp;L &#8595;', typeOrder:1,
    context:'Daily P&L fell $118,500 on 10.18.2026 across 14 NFL bets — largest single-day loss in his 90-day activity window.',
-   amount:-118500, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paLoss-2', borderColor:'#dc2626', bg:'#fff8f8'},
+   amount:-118500, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paLoss-2', borderColor:'#dc2626', bg:'#fff8f8',
+   betId:'ref:us-nj:01m9dw8h4rkt2vbn9xzca5lmq'},
   {name:'Isla Hayes', product:'CAS', severity:'MED', sevOrder:1,
    type:'Outlier Loss', typeOrder:2,
    context:'Handle of $22,400 is 5.3× her 30-day avg of $4,200 across 8 bets — net loss $18,600 on 10.19.2026. No prior pattern at this volume.',
-   amount:-18600, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-3', borderColor:'#ea580c', bg:''},
+   amount:-18600, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-3', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-ny:01m9ih6cas3xp9wld8mfb2nqe'},
   {name:'Sophia Novak', product:'SBK', severity:'MED', sevOrder:1,
    type:'Outlier Loss', typeOrder:2,
    context:'Handle of $18,900 is 5.25× her 30-day avg of $3,600 across 12 bets — net loss $14,400 on 10.19.2026. Second occurrence this month.',
-   amount:-14400, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-4', borderColor:'#ea580c', bg:''},
+   amount:-14400, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-4', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-ny:01m9sn9b2mfp5jdc8khlr6oty'},
   {name:'Parker Ortiz', product:'DFS', severity:'MED', sevOrder:1,
    type:'Outlier Loss', typeOrder:2,
    context:'Handle of $9,800 is 4.67× his 30-day avg of $2,100 across 6 DFS entries — total loss $7,800 on 10.19.2026.',
-   amount:-7800, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-5', borderColor:'#ea580c', bg:''},
+   amount:-7800, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-5', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-ny:01m9po4dfs8xtj2bcr5nkw7mv'},
   {name:'Marcus Holloway', product:'SBK', severity:'MED', sevOrder:1, type:'Outlier Loss', typeOrder:2,
    context:'6 additional NFL bets on 10.18.2026 — net loss $28,400, 3.2× his 30-day avg daily handle of $8,900.',
-   amount:-28400, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paLoss-6', borderColor:'#ea580c', bg:''},
+   amount:-28400, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paLoss-6', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-ny:01m9oh7cz5xm2wkd1nqe8gfvr'},
   {name:'Ethan Brooks', product:'SBK', severity:'HIGH', sevOrder:0, type:'Major Loss', typeOrder:0,
    context:'Lost $98,500 on 3 MLB totals on 10.20.2026 — 5.7× his 30-day avg daily handle of $17,300.',
-   amount:-98500, date:'10.20.2026', dateOrder:0, status:'New', menuId:'paLoss-7', borderColor:'#dc2626', bg:'#fff8f8'},
+   amount:-98500, date:'10.20.2026', dateOrder:0, status:'New', menuId:'paLoss-7', borderColor:'#dc2626', bg:'#fff8f8',
+   betId:'ref:us-ct:01m9eb4jx6rft9wva2nlb7mhs'},
   {name:'Zara Chen', product:'CAS', severity:'HIGH', sevOrder:0, type:'Daily P&L ↓', typeOrder:1,
    context:'Casino handle of $84,200 on 10.18.2026 across 11 sessions — largest single-day loss of $71,600 in 90-day window.',
-   amount:-71600, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paLoss-8', borderColor:'#dc2626', bg:'#fff8f8'},
+   amount:-71600, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paLoss-8', borderColor:'#dc2626', bg:'#fff8f8',
+   betId:'ref:us-nj:01m9zc8cas4hp3wkf6nbd9yqt'},
   {name:'Diego Reyes', product:'SBK', severity:'MED', sevOrder:1, type:'Outlier Loss', typeOrder:2,
    context:'Handle of $26,400 is 4.1× his 30-day avg of $6,400 across 9 bets — net loss $22,100 on 10.19.2026.',
-   amount:-22100, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-9', borderColor:'#ea580c', bg:''},
+   amount:-22100, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-9', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-pa:01m9dr6nm8qst3fwb0xkj5cvh'},
   {name:'Priya Sharma', product:'CAS', severity:'MED', sevOrder:1, type:'Outlier Loss', typeOrder:2,
    context:'Casino session of $19,800 net loss on 10.20.2026 — 3.8× her 30-day avg of $5,200. Second occurrence this week.',
-   amount:-19800, date:'10.20.2026', dateOrder:0, status:'New', menuId:'paLoss-10', borderColor:'#ea580c', bg:''},
+   amount:-19800, date:'10.20.2026', dateOrder:0, status:'New', menuId:'paLoss-10', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-ny:01m9ps5cas7wq4fjn2mlb8dkx'},
   {name:'Finn Kelley', product:'DFS', severity:'MED', sevOrder:1, type:'Outlier Loss', typeOrder:2,
    context:'DFS handle of $13,200 is 5.5× his 30-day avg of $2,400 — net loss $11,400 on 10.19.2026.',
-   amount:-11400, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-11', borderColor:'#ea580c', bg:''},
+   amount:-11400, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paLoss-11', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-ny:01m9fk3dfs6mx8pbn4qjw2cty'},
   {name:'Amara Osei', product:'SBK', severity:'MED', sevOrder:1, type:'Outlier Loss', typeOrder:2,
    context:'Net loss of $8,900 on 10.20.2026 across 6 NBA pre-season bets — 3.6× her 30-day avg of $2,500.',
-   amount:-8900, date:'10.20.2026', dateOrder:0, status:'New', menuId:'paLoss-12', borderColor:'#ea580c', bg:''},
+   amount:-8900, date:'10.20.2026', dateOrder:0, status:'New', menuId:'paLoss-12', borderColor:'#ea580c', bg:'',
+   betId:'ref:us-ny:01m9ao2kw7xdq6pmc9nbs4fjy'},
 ];
 const WIN_INSIGHTS = [
   {name:'Noah Coleman', product:'SBK', severity:'HIGH', sevOrder:0,
    type:'Major Win', typeOrder:0,
    context:'Won $46,200 on a 4-leg NFL parlay on 10.19.2026 — 2.7× his 30-day average daily win of $17,100.',
-   amount:46200, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paSw-1', borderColor:'#16a34a', bg:''},
+   amount:46200, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paSw-1', borderColor:'#16a34a', bg:'',
+   betId:'ref:us-ny:01m9nc5w2f4yst8jpb7mde3hqr'},
   {name:'Luca Romano', product:'CAS', severity:'MED', sevOrder:1,
    type:'Daily P&amp;L &#8593;', typeOrder:1,
    context:'Daily P&L rose $28,750 on 10.19.2026 across 6 casino sessions — above his 30-day avg of $12,400.',
-   amount:28750, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paSw-2', borderColor:'#0891b2', bg:''},
+   amount:28750, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paSw-2', borderColor:'#0891b2', bg:'',
+   betId:'ref:us-ny:01m9lr9cas2fq7djn5bkw8pxm'},
   {name:'Farah Siddiqui', product:'DFS', severity:'MED', sevOrder:1,
    type:'Outlier Win', typeOrder:2,
    context:'Outlier DFS contest win of $17,400 on 10.18.2026 — 3.1× her 30-day avg payout of $5,600. Strongest single-day result in 60 days.',
-   amount:17400, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paSw-3', borderColor:'#0891b2', bg:''},
+   amount:17400, date:'10.18.2026', dateOrder:1, status:'New', menuId:'paSw-3', borderColor:'#0891b2', bg:'',
+   betId:'ref:us-nj:01m9fs6dfs4xn9qbt2pcj7mwv'},
   {name:'Noah Coleman', product:'CAS', severity:'MED', sevOrder:1, type:'Outlier Win', typeOrder:2,
    context:'Casino session on 10.19.2026 — net win $18,900 across 4 table game sessions, 2.4× his 30-day avg of $7,900.',
-   amount:18900, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paSw-4', borderColor:'#0891b2', bg:''},
+   amount:18900, date:'10.19.2026', dateOrder:0, status:'New', menuId:'paSw-4', borderColor:'#0891b2', bg:'',
+   betId:'ref:us-ny:01m9nc7cas8kp3fqd6mwb4jnx'},
 ];
+
+/* ─── BetExplain ──────────────────────────────────────────────────────────── */
+const BET_EXPLAIN_DATA = {
+  'ref:us-ny:01m9oh5fzk3xq7wbc4npe5dfj': {
+    betId:'ref:us-ny:01m9oh5fzk3xq7wbc4npe5dfj', stakeLabel:'$35,000.00',
+    betType:'5-Leg NFL SGP Parlay — NY', odds:'+308',
+    date:'10-19-2026 01:05 pm EST', payout:'$0.00', potentialPayout:'$142,800.00', result:'loss',
+    legs:[
+      {game:'Kansas City Chiefs @ Pittsburgh Steelers', date:'10-19-2026 01:00 pm EST',
+       betType:'Spread', selection:'Kansas City Chiefs (-4.5)', rampId:'3005328101', odds:'-115', result:'loss',
+       breakdown:['1st Qtr: KC 7 — PIT 0','2nd Qtr: KC 7 — PIT 14','3rd Qtr: KC 14 — PIT 21','4th Qtr: KC 14 — PIT 28 \xb7 Final']},
+      {game:'Dallas Cowboys @ New York Giants', date:'10-19-2026 01:00 pm EST',
+       betType:'Total', selection:'Over 47.5', rampId:'3005328204', odds:'-110', result:'loss',
+       breakdown:['1st Qtr: DAL 3 — NYG 0','2nd Qtr: DAL 10 — NYG 3','3rd Qtr: DAL 17 — NYG 3','4th Qtr: DAL 20 — NYG 6 \xb7 Final (Total: 26)']},
+      {game:'Minnesota Vikings @ Chicago Bears', date:'10-19-2026 01:00 pm EST',
+       betType:'Moneyline', selection:'Minnesota Vikings (0)', rampId:'3005328312', odds:'-185', result:'loss',
+       breakdown:['1st Qtr: MIN 7 — CHI 0','2nd Qtr: MIN 7 — CHI 14','3rd Qtr: MIN 14 — CHI 21','4th Qtr: MIN 21 — CHI 24 \xb7 Final']},
+      {game:'Los Angeles Rams @ Seattle Seahawks', date:'10-19-2026 04:05 pm EST',
+       betType:'Spread', selection:'Los Angeles Rams (-6.5)', rampId:'3005328441', odds:'-112', result:'loss',
+       breakdown:['1st Qtr: LAR 7 — SEA 0','2nd Qtr: LAR 7 — SEA 7','3rd Qtr: LAR 7 — SEA 14','4th Qtr: LAR 14 — SEA 21 \xb7 Final']},
+      {game:'Tampa Bay Buccaneers @ Carolina Panthers', date:'10-19-2026 01:00 pm EST',
+       betType:'1st Half Spread', selection:'Tampa Bay Buccaneers (-3)', rampId:'3005328522', odds:'-118', result:'loss',
+       breakdown:['1st Qtr: TB 0 — CAR 7','2nd Qtr: TB 7 — CAR 10 \xb7 Half (TB -3 fails)']}
+    ]},
+  'ref:us-nj:01m9dw8h4rkt2vbn9xzca5lmq': {
+    betId:'ref:us-nj:01m9dw8h4rkt2vbn9xzca5lmq', stakeLabel:'$22,000.00',
+    betType:'4-Leg NFL Parlay — NJ', odds:'+438',
+    date:'10-18-2026 01:03 pm EST', payout:'$0.00', potentialPayout:'$118,500.00', result:'loss',
+    legs:[
+      {game:'Baltimore Ravens @ Washington Commanders', date:'10-18-2026 01:00 pm EST',
+       betType:'Spread', selection:'Baltimore Ravens (-7.5)', rampId:'3005327931', odds:'-108', result:'loss',
+       breakdown:['1st Qtr: BAL 0 — WAS 7','2nd Qtr: BAL 10 — WAS 14','3rd Qtr: BAL 17 — WAS 21','4th Qtr: BAL 24 — WAS 28 \xb7 Final']},
+      {game:'Green Bay Packers @ Detroit Lions', date:'10-18-2026 01:00 pm EST',
+       betType:'Moneyline', selection:'Green Bay Packers (0)', rampId:'3005328032', odds:'+155', result:'loss',
+       breakdown:['1st Qtr: GB 0 — DET 10','2nd Qtr: GB 7 — DET 17','3rd Qtr: GB 14 — DET 24','4th Qtr: GB 21 — DET 31 \xb7 Final']},
+      {game:'Denver Broncos @ Las Vegas Raiders', date:'10-18-2026 04:25 pm EST',
+       betType:'Total', selection:'Over 44.5', rampId:'3005328134', odds:'-110', result:'loss',
+       breakdown:['1st Qtr: DEN 3 — LV 0','2nd Qtr: DEN 10 — LV 7','3rd Qtr: DEN 13 — LV 7','4th Qtr: DEN 16 — LV 10 \xb7 Final (Total: 26)']},
+      {game:'Cincinnati Bengals @ Jacksonville Jaguars', date:'10-18-2026 01:00 pm EST',
+       betType:'Spread', selection:'Cincinnati Bengals (-3.5)', rampId:'3005328235', odds:'-112', result:'loss',
+       breakdown:['1st Qtr: CIN 0 — JAX 7','2nd Qtr: CIN 7 — JAX 14','3rd Qtr: CIN 14 — JAX 21','4th Qtr: CIN 21 — JAX 24 \xb7 Final']}
+    ]},
+  'ref:us-ny:01m9ih6cas3xp9wld8mfb2nqe': {
+    betId:'ref:us-ny:01m9ih6cas3xp9wld8mfb2nqe', stakeLabel:'$22,400.00',
+    betType:'Casino Session — NY', odds:'N/A',
+    date:'10-19-2026 09:14 pm EST', payout:'$3,800.00', potentialPayout:'N/A', result:'loss',
+    legs:[
+      {game:'Blackjack — High Stakes Table', date:'10-19-2026 09:14 pm EST',
+       betType:'Table Game', selection:'8 hands \xb7 Avg bet $1,800', rampId:'9204851023', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'Roulette — American Table', date:'10-19-2026 10:48 pm EST',
+       betType:'Table Game', selection:'12 spins \xb7 Avg bet $1,200', rampId:'9204851147', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'Slots — High Roller Room', date:'10-19-2026 11:52 pm EST',
+       betType:'Slots', selection:'$3,400 total wager \xb7 240 spins', rampId:'9204851268', odds:'N/A', result:'loss', breakdown:[]}
+    ]},
+  'ref:us-ny:01m9sn9b2mfp5jdc8khlr6oty': {
+    betId:'ref:us-ny:01m9sn9b2mfp5jdc8khlr6oty', stakeLabel:'$3,200.00',
+    betType:'3-Leg NFL Parlay — NY', odds:'+350',
+    date:'10-19-2026 01:02 pm EST', payout:'$0.00', potentialPayout:'$14,400.00', result:'loss',
+    legs:[
+      {game:'Buffalo Bills @ New England Patriots', date:'10-19-2026 01:00 pm EST',
+       betType:'Spread', selection:'Buffalo Bills (-8.5)', rampId:'3005328611', odds:'-115', result:'loss',
+       breakdown:['1st Qtr: BUF 7 — NE 0','2nd Qtr: BUF 14 — NE 7','3rd Qtr: BUF 17 — NE 14','4th Qtr: BUF 24 — NE 21 \xb7 Final (Margin: 3)']},
+      {game:'Philadelphia Eagles @ New York Giants', date:'10-19-2026 01:00 pm EST',
+       betType:'Moneyline', selection:'Philadelphia Eagles (0)', rampId:'3005328712', odds:'-160', result:'loss',
+       breakdown:['1st Qtr: PHI 0 — NYG 10','2nd Qtr: PHI 7 — NYG 17','3rd Qtr: PHI 14 — NYG 24','4th Qtr: PHI 21 — NYG 24 \xb7 Final']},
+      {game:'Arizona Cardinals @ San Francisco 49ers', date:'10-19-2026 04:25 pm EST',
+       betType:'Total', selection:'Over 48.5', rampId:'3005328813', odds:'-110', result:'loss',
+       breakdown:['1st Qtr: ARI 3 — SF 7','2nd Qtr: ARI 6 — SF 14','3rd Qtr: ARI 9 — SF 17','4th Qtr: ARI 12 — SF 20 \xb7 Final (Total: 32)']}
+    ]},
+  'ref:us-ny:01m9po4dfs8xtj2bcr5nkw7mv': {
+    betId:'ref:us-ny:01m9po4dfs8xtj2bcr5nkw7mv', stakeLabel:'$9,800.00',
+    betType:'DFS NFL Sunday Contest — NY', odds:'N/A',
+    date:'10-19-2026 11:00 am EST', payout:'$2,000.00', potentialPayout:'N/A', result:'loss',
+    legs:[
+      {game:'NFL Sunday $500K Millionaire Maker', date:'10-19-2026 01:00 pm EST',
+       betType:'GPP Contest', selection:'6 lineups \xb7 $700/entry', rampId:'DFS-1920483', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'NFL Sunday $50K Single Entry', date:'10-19-2026 01:00 pm EST',
+       betType:'Single Entry', selection:'1 lineup \xb7 $4,200 entry', rampId:'DFS-1920491', odds:'N/A', result:'loss', breakdown:[]}
+    ]},
+  'ref:us-ny:01m9oh7cz5xm2wkd1nqe8gfvr': {
+    betId:'ref:us-ny:01m9oh7cz5xm2wkd1nqe8gfvr', stakeLabel:'$8,500.00',
+    betType:'3-Leg NFL Parlay — NY', odds:'+234',
+    date:'10-18-2026 01:08 pm EST', payout:'$0.00', potentialPayout:'$28,400.00', result:'loss',
+    legs:[
+      {game:'Baltimore Ravens @ Washington Commanders', date:'10-18-2026 01:00 pm EST',
+       betType:'Spread', selection:'Baltimore Ravens (-7.5)', rampId:'3005327931', odds:'-108', result:'loss',
+       breakdown:['1st Qtr: BAL 0 — WAS 7','2nd Qtr: BAL 10 — WAS 14','3rd Qtr: BAL 17 — WAS 21','4th Qtr: BAL 24 — WAS 28 \xb7 Final']},
+      {game:'Green Bay Packers @ Detroit Lions', date:'10-18-2026 01:00 pm EST',
+       betType:'Total', selection:'Under 51.5', rampId:'3005328032', odds:'-112', result:'loss',
+       breakdown:['1st Qtr: GB 0 — DET 10','2nd Qtr: GB 7 — DET 17','3rd Qtr: GB 14 — DET 24','4th Qtr: GB 21 — DET 31 \xb7 Final (Total: 52)']},
+      {game:'Denver Broncos @ Las Vegas Raiders', date:'10-18-2026 04:25 pm EST',
+       betType:'Moneyline', selection:'Denver Broncos (0)', rampId:'3005328134', odds:'+115', result:'win',
+       breakdown:['1st Qtr: DEN 3 — LV 0','2nd Qtr: DEN 10 — LV 7','3rd Qtr: DEN 13 — LV 7','4th Qtr: DEN 16 — LV 10 \xb7 Final']}
+    ]},
+  'ref:us-ct:01m9eb4jx6rft9wva2nlb7mhs': {
+    betId:'ref:us-ct:01m9eb4jx6rft9wva2nlb7mhs', stakeLabel:'$30,000.00',
+    betType:'3-Leg MLB Parlay — CT', odds:'+228',
+    date:'10-20-2026 06:04 pm EST', payout:'$0.00', potentialPayout:'$98,500.00', result:'loss',
+    legs:[
+      {game:'New York Mets @ Los Angeles Dodgers (NLCS G3)', date:'10-20-2026 08:08 pm EST',
+       betType:'Total', selection:'Over 7.5', rampId:'3005329001', odds:'-115', result:'loss',
+       breakdown:['1st Inn: MET 0 — LAD 2','3rd Inn: MET 1 — LAD 3','5th Inn: MET 2 — LAD 3','Final: MET 2 — LAD 3 (Total: 5)']},
+      {game:'Houston Astros @ Cleveland Guardians (ALCS G3)', date:'10-20-2026 07:07 pm EST',
+       betType:'Total', selection:'Over 8.5', rampId:'3005329102', odds:'-108', result:'loss',
+       breakdown:['1st Inn: HOU 0 — CLE 1','3rd Inn: HOU 2 — CLE 3','5th Inn: HOU 2 — CLE 4','Final: HOU 3 — CLE 4 (Total: 7)']},
+      {game:'Atlanta Braves @ San Diego Padres (NLDS G4)', date:'10-20-2026 09:38 pm EST',
+       betType:'Total', selection:'Over 7.5', rampId:'3005329203', odds:'-110', result:'loss',
+       breakdown:['1st Inn: ATL 1 — SD 0','3rd Inn: ATL 2 — SD 1','5th Inn: ATL 3 — SD 3','Final: ATL 4 — SD 3 (Total: 7)']}
+    ]},
+  'ref:us-nj:01m9zc8cas4hp3wkf6nbd9yqt': {
+    betId:'ref:us-nj:01m9zc8cas4hp3wkf6nbd9yqt', stakeLabel:'$84,200.00',
+    betType:'Casino Session — NJ', odds:'N/A',
+    date:'10-18-2026 08:32 pm EST', payout:'$12,600.00', potentialPayout:'N/A', result:'loss',
+    legs:[
+      {game:'Baccarat — VIP Table', date:'10-18-2026 08:32 pm EST',
+       betType:'Table Game', selection:'14 hands \xb7 Avg bet $3,800', rampId:'9204862104', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'Blackjack — Platinum Table', date:'10-18-2026 10:15 pm EST',
+       betType:'Table Game', selection:'9 hands \xb7 Avg bet $5,200', rampId:'9204862219', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'Roulette — European Table', date:'10-19-2026 12:44 am EST',
+       betType:'Table Game', selection:'18 spins \xb7 Avg bet $2,100', rampId:'9204862335', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'Slots — High Limit Room', date:'10-19-2026 01:58 am EST',
+       betType:'Slots', selection:'$9,800 total wager \xb7 620 spins', rampId:'9204862447', odds:'N/A', result:'loss', breakdown:[]}
+    ]},
+  'ref:us-pa:01m9dr6nm8qst3fwb0xkj5cvh': {
+    betId:'ref:us-pa:01m9dr6nm8qst3fwb0xkj5cvh', stakeLabel:'$6,500.00',
+    betType:'2-Leg NFL SGP — PA', odds:'+240',
+    date:'10-19-2026 01:04 pm EST', payout:'$0.00', potentialPayout:'$22,100.00', result:'loss',
+    legs:[
+      {game:'Tennessee Titans @ Atlanta Falcons', date:'10-19-2026 01:00 pm EST',
+       betType:'Moneyline', selection:'Tennessee Titans (0)', rampId:'3005328914', odds:'+145', result:'win',
+       breakdown:['1st Qtr: TEN 7 — ATL 0','2nd Qtr: TEN 14 — ATL 7','3rd Qtr: TEN 17 — ATL 7','4th Qtr: TEN 17 — ATL 14 \xb7 Final']},
+      {game:'Tennessee Titans @ Atlanta Falcons', date:'10-19-2026 01:00 pm EST',
+       betType:'Total', selection:'Over 42.5', rampId:'3005328915', odds:'-110', result:'loss',
+       breakdown:['1st Qtr: TEN 7 — ATL 0','2nd Qtr: TEN 14 — ATL 7','3rd Qtr: TEN 17 — ATL 7','4th Qtr: TEN 17 — ATL 14 \xb7 Final (Total: 31)']}
+    ]},
+  'ref:us-ny:01m9ps5cas7wq4fjn2mlb8dkx': {
+    betId:'ref:us-ny:01m9ps5cas7wq4fjn2mlb8dkx', stakeLabel:'$22,100.00',
+    betType:'Casino Session — NY', odds:'N/A',
+    date:'10-20-2026 10:44 pm EST', payout:'$2,300.00', potentialPayout:'N/A', result:'loss',
+    legs:[
+      {game:'Blackjack — High Stakes Table', date:'10-20-2026 10:44 pm EST',
+       betType:'Table Game', selection:'11 hands \xb7 Avg bet $2,400', rampId:'9204873501', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'Slots — Jackpot Room', date:'10-21-2026 12:18 am EST',
+       betType:'Slots', selection:'$3,100 total wager \xb7 190 spins', rampId:'9204873618', odds:'N/A', result:'loss', breakdown:[]}
+    ]},
+  'ref:us-ny:01m9fk3dfs6mx8pbn4qjw2cty': {
+    betId:'ref:us-ny:01m9fk3dfs6mx8pbn4qjw2cty', stakeLabel:'$13,200.00',
+    betType:'DFS NFL Contest — NY', odds:'N/A',
+    date:'10-19-2026 11:00 am EST', payout:'$1,800.00', potentialPayout:'N/A', result:'loss',
+    legs:[
+      {game:'NFL Sunday $250K Guaranteed', date:'10-19-2026 01:00 pm EST',
+       betType:'GPP Contest', selection:'4 lineups \xb7 $1,500/entry', rampId:'DFS-1920512', odds:'N/A', result:'loss', breakdown:[]},
+      {game:'NFL Sunday $25K Double Up', date:'10-19-2026 01:00 pm EST',
+       betType:'Double Up', selection:'2 lineups \xb7 $3,600/entry', rampId:'DFS-1920528', odds:'N/A', result:'loss', breakdown:[]}
+    ]},
+  'ref:us-ny:01m9ao2kw7xdq6pmc9nbs4fjy': {
+    betId:'ref:us-ny:01m9ao2kw7xdq6pmc9nbs4fjy', stakeLabel:'$2,800.00',
+    betType:'2-Leg NBA Parlay — NY', odds:'+218',
+    date:'10-20-2026 07:07 pm EST', payout:'$0.00', potentialPayout:'$8,900.00', result:'loss',
+    legs:[
+      {game:'Los Angeles Lakers @ Golden State Warriors', date:'10-20-2026 10:00 pm EST',
+       betType:'Spread', selection:'Los Angeles Lakers (-4.5)', rampId:'3005329301', odds:'-112', result:'loss',
+       breakdown:['1st Qtr: LAL 28 — GSW 32','2nd Qtr: LAL 51 — GSW 60','3rd Qtr: LAL 74 — GSW 88','4th Qtr: LAL 98 — GSW 112 \xb7 Final']},
+      {game:'Boston Celtics @ Miami Heat', date:'10-20-2026 07:30 pm EST',
+       betType:'Moneyline', selection:'Boston Celtics (0)', rampId:'3005329402', odds:'-155', result:'win',
+       breakdown:['1st Qtr: BOS 29 — MIA 24','2nd Qtr: BOS 54 — MIA 51','3rd Qtr: BOS 82 — MIA 74','4th Qtr: BOS 108 — MIA 99 \xb7 Final']}
+    ]},
+  'ref:us-ny:01m9nc5w2f4yst8jpb7mde3hqr': {
+    betId:'ref:us-ny:01m9nc5w2f4yst8jpb7mde3hqr', stakeLabel:'$4,000.00',
+    betType:'4-Leg NFL Parlay — NY', odds:'+1055',
+    date:'10-19-2026 01:02 pm EST', payout:'$46,200.00', potentialPayout:'$46,200.00', result:'win',
+    legs:[
+      {game:'Los Angeles Chargers @ Las Vegas Raiders', date:'10-19-2026 04:25 pm EST',
+       betType:'Moneyline', selection:'Los Angeles Chargers (0)', rampId:'3005328103', odds:'+130', result:'win',
+       breakdown:['1st Qtr: LAC 7 — LV 0','2nd Qtr: LAC 14 — LV 3','3rd Qtr: LAC 21 — LV 10','4th Qtr: LAC 28 — LV 17 \xb7 Final']},
+      {game:'New Orleans Saints @ Carolina Panthers', date:'10-19-2026 01:00 pm EST',
+       betType:'Spread', selection:'New Orleans Saints (-3)', rampId:'3005328205', odds:'-110', result:'win',
+       breakdown:['1st Qtr: NO 10 — CAR 0','2nd Qtr: NO 17 — CAR 7','3rd Qtr: NO 24 — CAR 7','4th Qtr: NO 31 — CAR 14 \xb7 Final']},
+      {game:'Indianapolis Colts @ Philadelphia Eagles', date:'10-19-2026 01:00 pm EST',
+       betType:'Total', selection:'Over 44.5', rampId:'3005328307', odds:'-115', result:'win',
+       breakdown:['1st Qtr: IND 7 — PHI 10','2nd Qtr: IND 14 — PHI 17','3rd Qtr: IND 21 — PHI 24','4th Qtr: IND 28 — PHI 31 \xb7 Final (Total: 59)']},
+      {game:'Miami Dolphins @ New York Jets', date:'10-19-2026 01:00 pm EST',
+       betType:'Moneyline', selection:'Miami Dolphins (0)', rampId:'3005328409', odds:'-130', result:'win',
+       breakdown:['1st Qtr: MIA 7 — NYJ 0','2nd Qtr: MIA 14 — NYJ 7','3rd Qtr: MIA 21 — NYJ 7','4th Qtr: MIA 24 — NYJ 14 \xb7 Final']}
+    ]},
+  'ref:us-ny:01m9lr9cas2fq7djn5bkw8pxm': {
+    betId:'ref:us-ny:01m9lr9cas2fq7djn5bkw8pxm', stakeLabel:'$18,400.00',
+    betType:'Casino Session — NY', odds:'N/A',
+    date:'10-19-2026 08:22 pm EST', payout:'$47,150.00', potentialPayout:'N/A', result:'win',
+    legs:[
+      {game:'Baccarat — VIP Table', date:'10-19-2026 08:22 pm EST',
+       betType:'Table Game', selection:'9 hands \xb7 Avg bet $3,200', rampId:'9204880112', odds:'N/A', result:'win', breakdown:[]},
+      {game:'Blackjack — High Stakes Table', date:'10-19-2026 10:05 pm EST',
+       betType:'Table Game', selection:'7 hands \xb7 Avg bet $2,800', rampId:'9204880228', odds:'N/A', result:'win', breakdown:[]},
+      {game:'Roulette — European Table', date:'10-19-2026 11:40 pm EST',
+       betType:'Table Game', selection:'14 spins \xb7 Avg bet $1,500', rampId:'9204880341', odds:'N/A', result:'win', breakdown:[]}
+    ]},
+  'ref:us-nj:01m9fs6dfs4xn9qbt2pcj7mwv': {
+    betId:'ref:us-nj:01m9fs6dfs4xn9qbt2pcj7mwv', stakeLabel:'$5,600.00',
+    betType:'DFS NFL Contest — NJ', odds:'N/A',
+    date:'10-18-2026 11:00 am EST', payout:'$17,400.00', potentialPayout:'N/A', result:'win',
+    legs:[
+      {game:'NFL Sunday $1M Guaranteed', date:'10-18-2026 01:00 pm EST',
+       betType:'GPP Contest', selection:'2 lineups \xb7 $2,800/entry', rampId:'DFS-1920544', odds:'N/A', result:'win', breakdown:[]}
+    ]},
+  'ref:us-ny:01m9nc7cas8kp3fqd6mwb4jnx': {
+    betId:'ref:us-ny:01m9nc7cas8kp3fqd6mwb4jnx', stakeLabel:'$12,400.00',
+    betType:'Casino Session — NY', odds:'N/A',
+    date:'10-19-2026 09:11 pm EST', payout:'$31,300.00', potentialPayout:'N/A', result:'win',
+    legs:[
+      {game:'Blackjack — Platinum Table', date:'10-19-2026 09:11 pm EST',
+       betType:'Table Game', selection:'6 hands \xb7 Avg bet $3,100', rampId:'9204880501', odds:'N/A', result:'win', breakdown:[]},
+      {game:'Roulette — High Limit Table', date:'10-19-2026 10:52 pm EST',
+       betType:'Table Game', selection:'10 spins \xb7 Avg bet $2,500', rampId:'9204880617', odds:'N/A', result:'win', breakdown:[]},
+      {game:'Baccarat — VIP Table', date:'10-19-2026 11:48 pm EST',
+       betType:'Table Game', selection:'4 hands \xb7 Avg bet $4,200', rampId:'9204880729', odds:'N/A', result:'win', breakdown:[]},
+      {game:'Slots — High Roller Room', date:'10-20-2026 01:15 am EST',
+       betType:'Slots', selection:'$1,200 total wager \xb7 80 spins', rampId:'9204880841', odds:'N/A', result:'win', breakdown:[]}
+    ]}
+};
+
+function renderBetExplainCard(b) {
+  var isLoss = b.result === 'loss';
+  var bc  = isLoss ? '#dc2626' : '#16a34a';
+  var bgc = isLoss ? '#fff8f8' : '#f0fdf4';
+  function oddsEl(o) {
+    if (!o || o === 'N/A') return '';
+    return '<div style="border:1.5px solid #94a3b8;border-radius:0.3rem;padding:0.18rem 0.45rem;font-weight:700;font-size:var(--text-ui);color:#0b1220;white-space:nowrap;flex-shrink:0;align-self:flex-start;">'+o+'</div>';
+  }
+  var slipCard =
+    '<div style="border:1px solid #e2e8f0;border-radius:0.5rem;overflow:hidden;margin-bottom:0.5rem;">'
+   +'<div style="border-left:4px solid '+bc+';background:'+bgc+';padding:0.75rem;">'
+   +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;">'
+   +'<div style="flex:1;min-width:0;">'
+   +'<div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.25rem;">'
+   +'<span style="color:#0176d3;font-weight:700;font-size:var(--text-body);">'+b.stakeLabel+' '+b.betType+'</span>'
+   +'</div>'
+   +'<div style="font-size:var(--text-ui);color:#475569;line-height:1.65;">'
+   +b.betId+'<br>'+b.date
+   +'<br><strong style="color:#0b1220;">Payout:</strong> '+b.payout
+   +'<br><strong style="color:#0b1220;">Potential Payout:</strong> '+b.potentialPayout
+   +'</div></div>'+oddsEl(b.odds)+'</div></div></div>';
+
+  var legsHtml = (b.legs||[]).map(function(leg,li){
+    var lbc = leg.result==='win' ? '#16a34a' : leg.result==='loss' ? '#dc2626' : '#94a3b8';
+    var lbg = leg.result==='win' ? '#f0fdf4' : leg.result==='loss' ? '#fff8f8' : '#f8fafc';
+    var bkId = 'bk'+b.betId.replace(/[^a-z0-9]/gi,'')+'l'+li;
+    var bkRows = (leg.breakdown||[]).map(function(q){
+      return '<div style="font-size:var(--text-sm);color:#475569;padding:0.15rem 0;">'+q+'</div>';
+    }).join('');
+    var gbq = bkRows
+      ? '<div onclick="var e=document.getElementById(\''+bkId+'\');e.style.display=e.style.display===\'none\'?\'block\':\'none\';" style="display:flex;align-items:center;gap:0.4rem;margin-top:0.42rem;cursor:pointer;user-select:none;">'
+       +'<span style="color:#0176d3;font-weight:700;font-size:var(--text-xs);letter-spacing:0.04em;text-transform:uppercase;">Game Breakdown by Quarter</span>'
+       +' <span style="color:#94a3b8;font-size:var(--text-xs);">▾</span>'
+       +'</div>'
+       +'<div id="'+bkId+'" style="display:none;padding:0.4rem 0 0.1rem;border-top:1px solid #e2e8f0;margin-top:0.4rem;">'+bkRows+'</div>'
+      : '';
+    return '<div style="border:1px solid #e2e8f0;border-radius:0.5rem;overflow:hidden;margin-bottom:0.35rem;">'
+      +'<div style="border-left:4px solid '+lbc+';background:'+lbg+';padding:0.65rem 0.75rem;">'
+      +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;">'
+      +'<div style="flex:1;min-width:0;">'
+      +'<div style="font-weight:700;color:#0b1220;font-size:var(--text-body);margin-bottom:0.1rem;">'+leg.game+'</div>'
+      +'<div style="font-size:var(--text-ui);color:#475569;line-height:1.65;">'
+      +leg.date
+      +'<br><strong style="color:#0b1220;">'+leg.betType+':</strong> '+leg.selection
+      +'<br><strong style="color:#0b1220;">Ramp Id:</strong> '+leg.rampId
+      +'</div></div>'+oddsEl(leg.odds)+'</div>'+gbq+'</div></div>';
+  }).join('');
+
+  return '<div style="font-size:var(--text-ui);color:#475569;line-height:1.6;margin-bottom:0.75rem;">'
+    +'Here are all the wagers Settled/Placed within the last 45 days, please use FD Hub if the wager is not found.'
+    +'<br><br>Here is the bet for provided Bet Slip Id <strong style="color:#0b1220;">'+b.betId+'</strong>.</div>'
+    + slipCard + legsHtml;
+}
+
+function viewBetExplain(name, menuId) {
+  if (menuId) { var el=document.getElementById(menuId); if(el) el.style.display='none'; }
+  _openAgentPanel();
+  _showChatThread();
+  document.getElementById('suggestedWrap').style.display='none';
+  var allI = (typeof LOSS_INSIGHTS!=='undefined' ? LOSS_INSIGHTS : []).concat(typeof WIN_INSIGHTS!=='undefined' ? WIN_INSIGHTS : []);
+  var insight = allI.find(function(r){ return r.menuId===menuId; }) || null;
+  var betId = insight && insight.betId ? insight.betId : null;
+  addMessage(betId ? 'Explain this bet: '+betId : 'Explain this bet for '+name, false);
+  showTyping();
+  setTimeout(function(){
+    removeTyping();
+    var bd = betId ? BET_EXPLAIN_DATA[betId] : null;
+    if (!bd) {
+      addRichMessage('<div style="font-size:var(--text-ui);color:#475569;line-height:1.6;">Here are all the wagers Settled/Placed within the last 45 days, please use FD Hub if the wager is not found.<br><br>Wager data for this bet is not available in this environment. In production this would be retrieved directly from BetExplain in real time.</div>');
+      return;
+    }
+    addRichMessage(renderBetExplainCard(bd));
+  }, 1400);
+}
 
 const PAYMENT_ALERTS = [
   {
@@ -3708,7 +4019,7 @@ function _insightMenu(r) {
     +'<div onclick="event.stopPropagation();openBonusModal(\''+n+'\');document.getElementById(\''+m+'\').style.display=\'none\'" style="padding:0.48rem 0.85rem;cursor:pointer;font-size:var(--text-ui);color:#181818;" onmouseover="this.style.background=\'#f3f9ff\'" onmouseout="this.style.background=\'\'">Bonus</div>'
     +'<div onclick="event.stopPropagation();openLogFeedback(\''+n+'\');document.getElementById(\''+m+'\').style.display=\'none\'" style="padding:0.48rem 0.85rem;cursor:pointer;font-size:var(--text-ui);color:#181818;" onmouseover="this.style.background=\'#f3f9ff\'" onmouseout="this.style.background=\'\'">Log Feedback</div>'
     +'<div onclick="event.stopPropagation();openVipModal(\''+n+'\');document.getElementById(\''+m+'\').style.display=\'none\'" style="padding:0.48rem 0.85rem;cursor:pointer;font-size:var(--text-ui);color:#181818;" onmouseover="this.style.background=\'#f3f9ff\'" onmouseout="this.style.background=\'\'">View Contact</div>'
-    +'<div onclick="event.stopPropagation();viewWagerInAgent(\''+n+'\',\''+m+'\')" style="padding:0.48rem 0.85rem;cursor:pointer;font-size:var(--text-ui);color:#181818;border-top:1px solid #f1f5f9;" onmouseover="this.style.background=\'#f3f9ff\'" onmouseout="this.style.background=\'\'">View Wager</div>'
+    +'<div onclick="event.stopPropagation();viewBetExplain(\''+n+'\',\''+m+'\')" style="padding:0.48rem 0.85rem;cursor:pointer;font-size:var(--text-ui);color:#181818;border-top:1px solid #f1f5f9;" onmouseover="this.style.background=\'#f3f9ff\'" onmouseout="this.style.background=\'\'">View Wager</div>'
     +'</div></div>';
 }
 function _lossMenu(r){return _insightMenu(r);}
