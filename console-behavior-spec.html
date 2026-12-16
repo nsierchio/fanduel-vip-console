@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAM Console V2 — Developer Behavior Spec</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    background: #F3F3F3;
+    color: #032D60;
+    padding: 40px 24px 56px;
+  }
+  .page { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+
+  /* ── Typography ── */
+  .eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #706E6B; margin-bottom: 14px; }
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill-blue { background: #EBF5FB; color: #0060a3; border: 1px solid #BAD9EB; }
+  .pill-green { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+  .pill-red { background: #fff8f8; color: #dc2626; border: 1px solid #fecaca; }
+  .pill-orange { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+  .pill-gray { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #032D60 0%, #0b1f45 60%, #032D60 100%);
+    border-radius: 16px 16px 0 0; padding: 36px 48px 32px;
+    position: relative; overflow: hidden;
+  }
+  .header::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 280px; height: 280px; border-radius: 50%;
+    background: rgba(1,118,211,0.08); pointer-events: none;
+  }
+  .header-eyebrow { color: #0176D3; margin-bottom: 10px; }
+  .header h1 { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.3; margin-bottom: 10px; }
+  .header h1 em { font-style: normal; color: #0176D3; }
+  .header-sub { font-size: 12px; color: #8EB4D2; line-height: 1.65; max-width: 740px; }
+  .header-badges { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .hb { font-size: 10px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .hb-blue { background: rgba(1,118,211,0.2); color: #BAD9EB; border: 1px solid rgba(1,118,211,0.3); }
+  .hb-teal { background: rgba(6,165,154,0.2); color: #9EE5E2; border: 1px solid rgba(6,165,154,0.3); }
+  .hb-gray { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.15); }
+
+  /* ── Section shell ── */
+  .section { background: #fff; padding: 28px 48px; border-top: 1px solid #DDDBDA; }
+  .section:last-child { border-radius: 0 0 16px 16px; }
+  .section-title {
+    font-size: 15px; font-weight: 800; color: #032D60; margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 2px solid #EBF5FB;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #0176D3; color: #fff;
+    font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── Tables ── */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 0; }
+  th { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #706E6B; padding: 7px 12px; background: #F3F3F3; text-align: left; border-bottom: 1px solid #DDDBDA; }
+  td { padding: 9px 12px; border-bottom: 1px solid #F3F3F3; color: #181818; vertical-align: top; line-height: 1.5; }
+  tr:last-child td { border-bottom: none; }
+  .tbl-wrap { border: 1px solid #DDDBDA; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+
+  /* ── Code blocks ── */
+  pre {
+    background: #0b1f45; color: #BAD9EB; border-radius: 10px;
+    padding: 16px 20px; font-size: 11px; line-height: 1.75;
+    overflow-x: auto; margin-bottom: 20px; font-family: "SF Mono", "Fira Code", monospace;
+  }
+  code { font-family: "SF Mono", "Fira Code", monospace; font-size: 11px; background: #EBF5FB; color: #0060a3; padding: 1px 5px; border-radius: 4px; }
+
+  /* ── Callout boxes ── */
+  .callout {
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
+    font-size: 12px; line-height: 1.65;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .callout-blue { background: #EBF5FB; border: 1px solid #BAD9EB; color: #032D60; }
+  .callout-red { background: #fff8f8; border: 1px solid #fecaca; color: #7f1d1d; }
+  .callout-orange { background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; }
+
+  /* ── Flow diagram ── */
+  .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .flow-box {
+    background: #F3F3F3; border: 1.5px solid #DDDBDA; border-radius: 8px;
+    padding: 8px 14px; font-size: 11px; font-weight: 600; color: #032D60;
+  }
+  .flow-box.active { background: #EBF5FB; border-color: #0176D3; color: #0176D3; }
+  .flow-arrow { color: #DDDBDA; font-size: 16px; font-weight: 300; }
+
+  /* ── Color swatch row ── */
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .swatch { display: flex; align-items: center; gap: 8px; }
+  .swatch-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
+  .swatch-label { font-size: 11px; color: #475569; }
+  .swatch-hex { font-size: 10px; color: #94a3b8; font-family: "SF Mono", monospace; }
+
+  /* ── Trigger card ── */
+  .trigger-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .trigger-card {
+    border: 1.5px solid #DDDBDA; border-radius: 10px; padding: 14px 16px;
+    background: #FAFAFA;
+  }
+  .trigger-card-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #706E6B; margin-bottom: 6px; }
+  .trigger-card-name { font-size: 12px; font-weight: 700; color: #032D60; margin-bottom: 4px; }
+  .trigger-card-fn { font-size: 11px; color: #0176D3; font-family: "SF Mono", monospace; }
+
+  /* ── Visual legend ── */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .legend-swatch { width: 20px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.06); flex-shrink: 0; }
+
+  .text-muted { color: #706E6B; }
+  p { font-size: 13px; color: #181818; line-height: 1.65; margin-bottom: 14px; }
+  h3 { font-size: 13px; font-weight: 700; color: #032D60; margin-bottom: 10px; margin-top: 20px; }
+  h3:first-child { margin-top: 0; }
+  ul { padding-left: 18px; margin-bottom: 14px; }
+  li { font-size: 12px; color: #181818; line-height: 1.65; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <p class="eyebrow header-eyebrow">FanDuel × Salesforce &nbsp;·&nbsp; Internal Demo</p>
+    <h1>KAM Console V2 &nbsp;<em>Developer Behavior Spec</em></h1>
+    <p class="header-sub">Expected behaviors, data shapes, function contracts, and extension patterns for <code style="background:rgba(255,255,255,0.12);color:#BAD9EB;">console-v2.html</code>. Read this before making changes to the prototype.</p>
+    <div class="header-badges">
+      <span class="hb hb-blue">Single-file HTML</span>
+      <span class="hb hb-blue">Vanilla JS</span>
+      <span class="hb hb-teal">SLDS-inspired CSS</span>
+      <span class="hb hb-gray">Last updated: 2026-12-15</span>
+    </div>
+  </div>
+
+  <!-- ══ 1. Architecture ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">1</span> Architecture overview</div>
+    <p><code>console-v2.html</code> is a fully self-contained demo prototype. All styles, data, and logic live in one file — no bundler, no framework, no server. Open directly in a browser.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Region</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;style&gt;</code></td><td>All CSS, including custom property tokens</td></tr>
+          <tr><td><code>&lt;body&gt;</code></td><td>Shell layout: top nav, two-column main (left content panel + right agent panel)</td></tr>
+          <tr><td>Data arrays</td><td><code>LOSS_INSIGHTS</code>, <code>WIN_INSIGHTS</code>, <code>BET_EXPLAIN_DATA</code>, <code>PAYMENT_ALERTS</code></td></tr>
+          <tr><td>Helper functions</td><td>UI utilities — <code>showToast</code>, <code>showTyping</code>, <code>addMessage</code>, etc.</td></tr>
+          <tr><td>Feature functions</td><td>Per-component interaction logic — modals, menus, agent flows</td></tr>
+          <tr><td>Event listeners</td><td>Tab switching, search, filter, global click-away for menus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ 2. Design tokens ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">2</span> Design tokens &amp; brand colors</div>
+    <p class="section-label">Type scale (CSS custom properties in <code>:root</code>)</p>
+    <div class="tbl-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead><tr><th>Token</th><th>Value</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td><code>--text-body</code></td><td>14px</td><td>Primary content, card headings</td></tr>
+          <tr><td><code>--text-ui</code></td><td>13px</td><td>Labels, row text, button labels</td></tr>
+          <tr><td><code>--text-sm</code></td><td>12px</td><td>Secondary info, timestamps</td></tr>
+          <tr><td><code>--text-xs</code></td><td>11px</td><td>Badges, chips, eyebrow labels</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-label">Brand colors (used as hex literals — not tokenized)</p>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-dot" style="background:#0060a3;"></div><div><div class="swatch-label">SF Blue</div><div class="swatch-hex">#0060a3</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#032D60;"></div><div><div class="swatch-label">SF Dark</div><div class="swatch-hex">#032D60</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#0176d3;"></div><div><div class="swatch-label">Agent Blue</div><div class="swatch-hex">#0176d3</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#dc2626;"></div><div><div class="swatch-label">Loss Red</div><div class="swatch-hex">#dc2626</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#fff8f8;border:1px solid #fecaca;"></div><div><div class="swatch-label">Loss Bg</div><div class="swatch-hex">#fff8f8</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#16a34a;"></div><div><div class="swatch-label">Win Green</div><div class="swatch-hex">#16a34a</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#f0fdf4;border:1px solid #bbf7d0;"></div><div><div class="swatch-label">Win Bg</div><div class="swatch-hex">#f0fdf4</div></div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#ea580c;"></div><div><div class="swatch-label">MED Orange</div><div class="swatch-hex">#ea580c</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ 3. Agent panel ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">3</span> Agent panel</div>
+
+    <h3>States</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>State</th><th>Visible element</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Suggested</strong></td><td><code>#suggestedWrap</code></td><td>Default when panel first opens</td></tr>
+          <tr><td><strong>Chat thread</strong></td><td><code>#agentChat</code></td><td>Any message sent to the agent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Core functions</h3>
+    <pre>_openAgentPanel()           // Slides the right panel into view
+_showChatThread()           // Hides suggestedWrap, shows agentChat
+addMessage(text, false)     // Adds a USER bubble
+addMessage(text, true)      // Adds an AGENT text bubble
+addRichMessage(html)        // Adds an AGENT bubble with arbitrary HTML content
+showTyping()                // Shows animated typing indicator
+removeTyping()              // Removes typing indicator — always call before addRichMessage</pre>
+
+    <h3>Standard agent interaction pattern</h3>
+    <p>All agent-triggered flows in the demo follow this exact sequence:</p>
+    <pre>_openAgentPanel();
+_showChatThread();
+document.getElementById('suggestedWrap').style.display = 'none';
+addMessage('User prompt text here', false);
+showTyping();
+setTimeout(function() {
+  removeTyping();
+  addRichMessage(/* response HTML string */);
+}, 1400);  // 1.4s simulated latency — keep consistent across all flows</pre>
+  </div>
+
+  <!-- ══ 4. BetExplain ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">4</span> BetExplain agent flow</div>
+
+    <h3>Three trigger points</h3>
+    <div class="trigger-grid">
+      <div class="trigger-card">
+        <div class="trigger-card-label">Trigger 1</div>
+        <div class="trigger-card-name">Big Losses row &rarr; action menu</div>
+        <div class="trigger-card-fn">viewBetExplain(name, menuId)</div>
+      </div>
+      <div class="trigger-card">
+        <div class="trigger-card-label">Trigger 2</div>
+        <div class="trigger-card-name">Big Wins row &rarr; action menu</div>
+        <div class="trigger-card-fn">viewBetExplain(name, menuId)</div>
+      </div>
+      <div class="trigger-card" style="border-color:#0176D3;background:#EBF5FB;">
+        <div class="trigger-card-label" style="color:#0176D3;">Trigger 3</div>
+        <div class="trigger-card-name">NBA Big Loss Alert card button</div>
+        <div class="trigger-card-fn">viewBetExplain('Marcus Holloway', 'paLoss-1')</div>
+      </div>
+    </div>
+
+    <h3>betId resolution chain</h3>
+    <div class="flow">
+      <div class="flow-box"><code>menuId</code> (e.g. <code>paLoss-1</code>)</div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box">Search <code>[...LOSS_INSIGHTS, ...WIN_INSIGHTS]</code></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box">Entry's <code>.betId</code></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box active"><code>BET_EXPLAIN_DATA[betId]</code></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><code>renderBetExplainCard()</code></div>
+    </div>
+    <div class="callout callout-blue">
+      <span class="callout-icon">ℹ️</span>
+      <div>If no match is found in <code>BET_EXPLAIN_DATA</code>, a fallback message is shown directing the user to FD Hub. All 16 current insights have matching entries — this only fires if a new insight is added without a corresponding data entry.</div>
+    </div>
+
+    <h3>Prompt format sent to agent</h3>
+    <pre>Explain this bet: ref:us-ny:01m9oh5fzk3xq7wbc4npe5dfj</pre>
+
+    <h3>BET_EXPLAIN_DATA entry shape</h3>
+    <pre>{
+  betId: 'ref:us-{state}:{ulid}',   // e.g. 'ref:us-ny:01m9oh5fzk3xq7wbc4npe5dfj'
+  stakeLabel: '$35,000.00',          // Formatted stake string
+  betType: '5-Leg NFL SGP Parlay — NY',
+  odds: '+308',                      // Use 'N/A' for Casino / DFS sessions
+  date: '10-19-2026 01:05 pm EST',
+  payout: '$0.00',                   // Actual payout (use '$0.00' for losses)
+  potentialPayout: '$142,800.00',    // Use 'N/A' for Casino / DFS sessions
+  result: 'loss',                    // 'win' | 'loss'
+  legs: [
+    {
+      game: 'Kansas City Chiefs @ Pittsburgh Steelers',
+      date: '10-19-2026 01:00 pm EST',
+      betType: 'Spread',
+      selection: 'Kansas City Chiefs (-4.5)',
+      rampId: '3005328101',
+      odds: '-115',
+      result: 'loss',                // drives this leg's border color
+      breakdown: [                   // empty array [] = no accordion rendered
+        '1st Qtr: KC 7 — PIT 0',
+        '4th Qtr: KC 14 — PIT 28 · Final'
+      ]
+    }
+  ]
+}</pre>
+
+    <h3>BetExplain card visual rules</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Property</th><th>Win</th><th>Loss</th></tr></thead>
+        <tbody>
+          <tr><td>Outer card left border</td><td><span class="pill pill-green">#16a34a green</span></td><td><span class="pill pill-red">#dc2626 red</span></td></tr>
+          <tr><td>Outer card background tint</td><td><code>#f0fdf4</code></td><td><code>#fff8f8</code></td></tr>
+          <tr><td>Per-leg left border</td><td>Green if that leg won</td><td>Red if that leg lost</td></tr>
+          <tr><td>Odds badge</td><td colspan="2">Bordered box, neutral gray — always rendered if odds ≠ 'N/A'</td></tr>
+          <tr><td>Game Breakdown accordion</td><td colspan="2">Only rendered if <code>breakdown.length &gt; 0</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ 5. Insight data ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">5</span> Player Awareness — LOSS_INSIGHTS &amp; WIN_INSIGHTS</div>
+
+    <h3>Entry shape</h3>
+    <pre>{
+  name: 'Marcus Holloway',
+  product: 'SBK',          // 'SBK' | 'CAS' | 'DFS'
+  severity: 'HIGH',        // 'HIGH' | 'MED'
+  sevOrder: 0,             // 0 = HIGH, 1 = MED (sort key)
+  type: 'Major Loss',      // display label
+  typeOrder: 0,            // 0 = Major, 1 = Daily P&L, 2 = Outlier (sort key)
+  context: 'Human-readable context string shown in the row body',
+  amount: -142800,         // negative = loss, positive = win
+  date: '10.19.2026',
+  dateOrder: 0,            // 0 = most recent first (sort key)
+  status: 'New',           // 'New' | 'Reviewed'
+  menuId: 'paLoss-1',      // unique ID — used as the DOM id for the floating menu
+  borderColor: '#dc2626',  // row card left border color
+  bg: '#fff8f8',           // row card background tint ('' for none)
+  betId: 'ref:us-ny:...'  // links to BET_EXPLAIN_DATA
+}</pre>
+
+    <h3>menuId naming convention</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Prefix</th><th>Pool</th><th>Range</th></tr></thead>
+        <tbody>
+          <tr><td><code>paLoss-</code></td><td>LOSS_INSIGHTS</td><td>1–12 (current)</td></tr>
+          <tr><td><code>paSw-</code></td><td>WIN_INSIGHTS</td><td>1–4 (current)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-orange">
+      <span class="callout-icon">⚠️</span>
+      <div><code>menuId</code> must be unique across both arrays. It doubles as the DOM <code>id</code> attribute for the floating action menu element. Duplicate IDs will break menu dismissal behavior.</div>
+    </div>
+  </div>
+
+  <!-- ══ 6. Row action menus ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">6</span> Row action menus — <code>_insightMenu()</code></div>
+
+    <p>Every Player Awareness row has a "⋯" button that opens a floating action menu built dynamically by <code>_insightMenu(r)</code>. The menu items in order:</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Label</th><th>Function called</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Bonus</td><td><code>openBonusModal(name)</code></td><td>Issues a bonus offer</td></tr>
+          <tr><td>Log Feedback</td><td><code>openLogFeedback(name)</code></td><td>Opens feedback logger</td></tr>
+          <tr><td>View Contact</td><td><code>openVipModal(name)</code></td><td>Opens full VIP profile modal</td></tr>
+          <tr><td>View Wager</td><td><code>viewBetExplain(name, menuId)</code></td><td>Opens BetExplain agent flow — menu dismissal handled inside the function</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Behavior rules</h3>
+    <ul>
+      <li><code>event.stopPropagation()</code> on each item prevents the global click-away from firing before the action runs</li>
+      <li>Bonus, Log Feedback, View Contact hide the menu element directly before calling their function</li>
+      <li>View Wager delegates menu dismissal to <code>viewBetExplain()</code>, which calls <code>document.getElementById(menuId).style.display='none'</code></li>
+      <li>A global <code>document.addEventListener('click')</code> closes any open menu on outside click</li>
+    </ul>
+  </div>
+
+  <!-- ══ 7. Modals ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">7</span> Modals</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Modal</th><th>Open function</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td>Bonus offer</td><td><code>openBonusModal(name)</code></td><td>Bonus type selector, amount, expiry</td></tr>
+          <tr><td>Log contact</td><td><code>openLogContactModal(name)</code></td><td>Contact method, notes, outcome</td></tr>
+          <tr><td>Log feedback</td><td><code>openLogFeedback(name)</code></td><td>Feedback category, text, priority</td></tr>
+          <tr><td>VIP profile</td><td><code>openVipModal(name)</code></td><td>Full player profile card</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All modals: backdrop overlay + centered card. Closed by backdrop click or close button. All confirmation actions call <code>showToast()</code> — no server round-trips.</p>
+  </div>
+
+  <!-- ══ 8. Toast ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">8</span> Toast notifications</div>
+    <pre>showToast(message)   // Shows a temporary notification at bottom of screen (~2.5s)</pre>
+    <p>Used for all confirmation feedback across the demo. No server round-trips. If multiple toasts are triggered in quick succession, the last one wins visually.</p>
+  </div>
+
+  <!-- ══ 9. Scroll navigation ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">9</span> In-page scroll navigation</div>
+    <p>The Upcoming Events card footer uses <code>scrollIntoView</code> to navigate within the page:</p>
+    <pre>// "Open Ticket Manager" CTA
+document.getElementById('eventsCard').scrollIntoView({behavior:'smooth'})
+
+// "Splash Events" CTA
+document.getElementById('campaignManagerCard').scrollIntoView({behavior:'smooth'})</pre>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>DOM ID</th><th>Element</th></tr></thead>
+        <tbody>
+          <tr><td><code>eventsCard</code></td><td>Upcoming Events / Ticket Manager card wrapper div</td></tr>
+          <tr><td><code>campaignManagerCard</code></td><td>Campaign Manager card wrapper div</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-orange">
+      <span class="callout-icon">⚠️</span>
+      <div>These IDs must be preserved on those card wrapper elements. Renaming or removing them will silently break the CTA navigation without any JS error.</div>
+    </div>
+  </div>
+
+  <!-- ══ 10. VIP Playbook ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">10</span> VIP Playbook Overview — metric labels</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Label displayed</th><th>What it represents</th></tr></thead>
+        <tbody>
+          <tr><td>Onboarded (30d)</td><td>VIPs newly onboarded in the last 30 days</td></tr>
+          <tr><td>Demotions</td><td>VIPs demoted from VIP tier (no date window in label)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ 11. Tasks ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">11</span> Tasks &amp; Weekly Priority Contacts</div>
+    <ul>
+      <li>Badge <code>#wpcBadge</code> shows the count of open tasks + priority contacts</li>
+      <li>"+ New" button calls <code>showToast('Creating new task…')</code> — no modal wired in current build</li>
+      <li>Task rows are static demo data; no CRUD operations</li>
+    </ul>
+  </div>
+
+  <!-- ══ 12. NBA card ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">12</span> NBA Big Loss Alert card</div>
+    <div class="callout callout-orange">
+      <span class="callout-icon">⚠️</span>
+      <div>The NBA Big Loss Alert is a <strong>hardcoded card</strong> — it is not driven by LOSS_INSIGHTS. It always represents Marcus Holloway and hardcodes <code>menuId:'paLoss-1'</code>. If LOSS_INSIGHTS entries change, this card's display text must be updated manually to stay in sync.</div>
+    </div>
+  </div>
+
+  <!-- ══ 13. Security rules ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">13</span> Data security rules</div>
+    <div class="callout callout-red">
+      <span class="callout-icon">🔒</span>
+      <div>
+        <strong>These are non-negotiable for all extensions to this demo.</strong><br><br>
+        <ul style="padding-left:16px;margin-top:8px;">
+          <li>All processing remains local — do not upload recordings, screenshots, or customer data to external services</li>
+          <li><code>BET_EXPLAIN_DATA</code> contains test/demo data only — no real customer identifiers</li>
+          <li><code>betId</code> values follow <code>ref:us-{state}:{ulid}</code> format to match production shape without using real IDs</li>
+          <li>Do not introduce real player names, real account numbers, or real financial data into the prototype</li>
+          <li>Local file processing does not mean model interactions are offline — identify any workflow that would transmit data to an external model before proceeding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 14. Extension guide ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">14</span> Adding a new Player Awareness insight</div>
+    <p>Four steps — no additional wiring required beyond these:</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Add an entry to <code>LOSS_INSIGHTS</code> or <code>WIN_INSIGHTS</code> with a unique <code>menuId</code> (e.g. <code>paLoss-13</code>)</td></tr>
+          <tr><td>2</td><td>Assign a <code>betId</code> following <code>ref:us-{state}:{id}</code> format</td></tr>
+          <tr><td>3</td><td>Add a matching entry to <code>BET_EXPLAIN_DATA</code> keyed by that <code>betId</code></td></tr>
+          <tr><td>4</td><td>The row automatically gets an action menu via <code>_insightMenu()</code> — View Wager is wired automatically</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ 15. Known limitations ══ -->
+  <div class="section">
+    <div class="section-title"><span class="section-num">15</span> Known limitations (demo scope)</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Limitation</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Single-file architecture</td><td>No module system; all variables are global. Variable name collisions are a real risk — prefix new data arrays and functions clearly.</td></tr>
+          <tr><td>Static data only</td><td>No API calls; all data is hardcoded. Filter state, task changes, and feedback resets on page reload.</td></tr>
+          <tr><td><code>viewWagerInAgent</code></td><td>Original "all wagers" table function still exists (~line 2510). Not wired to any UI trigger. Can be removed in a future cleanup pass.</td></tr>
+          <tr><td>NBA card / LOSS_INSIGHTS sync</td><td>NBA Big Loss Alert is hardcoded and will silently drift if LOSS_INSIGHTS paLoss-1 is changed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
